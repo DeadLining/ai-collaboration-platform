@@ -1,0 +1,20 @@
+[project]
+name="collab"
+version="0.1.0"
+requires-python=">=3.12,<3.13"
+dependencies=[
+    "fastapi==0.116.0",
+    "uvicorn==0.35.0",
+    "sqlalchemy>=2.0.32,<2.1",
+    "argon2-cffi==23.1.0",
+    "psycopg[binary]>=3.2,<4",
+    "alembic>=1.13,<2",
+    "jsonschema>=4.22",
+    "keyring>=25.7.0",
+    "mcp>=1.12,<2",
+]
+[dependency-groups]
+dev=["pytest","httpx","ruff"]
+
+[tool.ruff.lint]
+select=["E4","E7","E9","F","I"]

@@ -1,0 +1,2008 @@
+{
+  "project.get": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "returns": [
+      "project",
+      "bindings",
+      "grants",
+      "sync"
+    ]
+  },
+  "project.configure": {
+    "access": "configure",
+    "mutates": true,
+    "cas": "project",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "bindings": {
+          "type": "object"
+        },
+        "rules": {
+          "type": "object"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "bindings",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "project"
+    ]
+  },
+  "member.set": {
+    "access": "configure",
+    "mutates": true,
+    "cas": "project",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "grants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "user_id",
+        "grants"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "permission_epoch"
+    ]
+  },
+  "device.issue": {
+    "access": "human",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "expires_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "label",
+        "expires_at",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "device_id",
+      "token"
+    ]
+  },
+  "device.revoke": {
+    "access": "human",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "device_id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "revoked_at"
+    ]
+  },
+  "list": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "filter": {
+          "type": "object"
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "resource"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "items",
+      "next_cursor"
+    ]
+  },
+  "get": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "resource",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "item"
+    ]
+  },
+  "search": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "binding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "items",
+      "next_cursor"
+    ]
+  },
+  "inbox.read": {
+    "access": "human",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "event_id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "read_at"
+    ]
+  },
+  "idea.create": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "idea_id",
+      "state"
+    ]
+  },
+  "idea.decide": {
+    "access": "owner",
+    "mutates": true,
+    "cas": "idea",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "idea_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "operation": {
+          "enum": [
+            "link",
+            "park",
+            "restore",
+            "unlink"
+          ]
+        },
+        "req_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "idea_id",
+        "operation",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "state"
+    ]
+  },
+  "req.draft": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "req_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "draft_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "base_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "excluded": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "expected": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "key",
+              "expected",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "req_id",
+      "draft"
+    ]
+  },
+  "req.publish": {
+    "access": "owner",
+    "mutates": true,
+    "cas": "req",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "req_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "base_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "goal": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "excluded": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "priority": {
+              "enum": [
+                "P0",
+                "P1",
+                "P2",
+                "P3"
+              ]
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "expected": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "method": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "key",
+                  "expected",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "title",
+            "goal",
+            "excluded",
+            "priority",
+            "criteria"
+          ],
+          "additionalProperties": false
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "req_id",
+        "base_rev",
+        "spec",
+        "task_ids"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "rev",
+      "status"
+    ]
+  },
+  "req.transition": {
+    "access": "owner",
+    "mutates": true,
+    "cas": "req",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "req_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "operation": {
+          "enum": [
+            "pause",
+            "resume",
+            "cancel",
+            "reopen"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "req_id",
+        "operation",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "status",
+      "cycle"
+    ]
+  },
+  "task.propose": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "req_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "binding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "kind": {
+          "enum": [
+            "code",
+            "research"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "deliverable": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "item_keys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "req_id",
+        "binding_id",
+        "kind",
+        "title",
+        "deliverable",
+        "required",
+        "item_keys",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "task_id"
+    ]
+  },
+  "task.claim": {
+    "access": "execute",
+    "mutates": true,
+    "cas": "task",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "assignee_id",
+      "epoch"
+    ]
+  },
+  "task.transfer": {
+    "access": "human",
+    "mutates": true,
+    "cas": "task",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "user_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "task_id",
+        "user_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "assignee_id",
+      "epoch"
+    ]
+  },
+  "task.rework": {
+    "access": "execute",
+    "mutates": true,
+    "cas": "task",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "task_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "state"
+    ]
+  },
+  "task.confirm": {
+    "access": "owner",
+    "mutates": true,
+    "cas": "task",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "task_id",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "state"
+    ]
+  },
+  "run.start": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "binding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "session": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "intent_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "intent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "mode": {
+          "enum": [
+            "read",
+            "work"
+          ]
+        },
+        "client": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "resume_from": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "binding_id",
+        "session",
+        "intent_key",
+        "intent",
+        "mode",
+        "client"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "run_id",
+      "candidates",
+      "active",
+      "sync"
+    ]
+  },
+  "run.bind": {
+    "access": "execute",
+    "mutates": true,
+    "cas": "run",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "run_id",
+        "task_id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "task_id",
+      "epoch"
+    ]
+  },
+  "run.get": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "run",
+      "lease",
+      "summary"
+    ]
+  },
+  "run.heartbeat": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "run_id",
+        "generation"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "expires_at"
+    ]
+  },
+  "run.end": {
+    "access": "execute",
+    "mutates": true,
+    "cas": "run",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "outcome": {
+          "enum": [
+            "submitted",
+            "handoff",
+            "research",
+            "canceled",
+            "failed"
+          ]
+        },
+        "done": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "remaining": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "risks": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "next": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "commits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "run_id",
+        "outcome",
+        "done",
+        "remaining",
+        "risks",
+        "next",
+        "commits"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "state",
+      "released"
+    ]
+  },
+  "context.get": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "modules": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "interfaces": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "behaviors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "exclusive": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "files",
+            "modules",
+            "interfaces",
+            "behaviors",
+            "exclusive"
+          ],
+          "additionalProperties": false
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "run_id",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "snapshot_id",
+      "rev",
+      "rule_version",
+      "rules",
+      "conflicts",
+      "dependencies",
+      "candidates",
+      "sync",
+      "required_complete",
+      "next_cursor"
+    ]
+  },
+  "scope.check": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "modules": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "interfaces": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "behaviors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "exclusive": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "files",
+            "modules",
+            "interfaces",
+            "behaviors",
+            "exclusive"
+          ],
+          "additionalProperties": false
+        },
+        "base_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+        },
+        "head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+        },
+        "dirty": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "run_id",
+        "snapshot_id",
+        "scope",
+        "base_sha",
+        "head_sha",
+        "dirty"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "decision",
+      "decision_id",
+      "reasons",
+      "warnings",
+      "lease",
+      "links"
+    ]
+  },
+  "scope.get": {
+    "access": "execute",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "run_id",
+        "generation"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "valid",
+      "expires_at",
+      "scope"
+    ]
+  },
+  "scope.decide": {
+    "access": "human",
+    "mutates": true,
+    "cas": "decision",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "choice": {
+          "enum": [
+            "approve",
+            "reject"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "decision_id",
+        "choice",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "status",
+      "expires_at"
+    ]
+  },
+  "scope.exception": {
+    "access": "human",
+    "mutates": true,
+    "cas": "decision",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "modules": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "interfaces": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "behaviors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "exclusive": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "files",
+            "modules",
+            "interfaces",
+            "behaviors",
+            "exclusive"
+          ],
+          "additionalProperties": false
+        },
+        "expires_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "decision_id",
+        "reason",
+        "scope",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "status"
+    ]
+  },
+  "progress.report": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "added": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "removed": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "added",
+              "removed"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "done": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "remaining": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "risks": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "run_id",
+        "generation",
+        "seq",
+        "files",
+        "done",
+        "remaining",
+        "risks"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "seq",
+      "outside_scope"
+    ]
+  },
+  "commit.record": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+        },
+        "change_id": {
+          "type": "string",
+          "pattern": "^I[0-9a-fA-F]{40}$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "supersedes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "run_id",
+        "generation",
+        "sha",
+        "change_id",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "commit_id",
+      "match"
+    ]
+  },
+  "evidence.add": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "check_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+        },
+        "clean": {
+          "type": "boolean"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail",
+            "skipped"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "run_id",
+        "task_id",
+        "check_id",
+        "sha",
+        "clean",
+        "result",
+        "method",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "evidence_id",
+      "applicable"
+    ]
+  },
+  "change.get": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "change_pk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "change_pk"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "change",
+      "patches",
+      "links"
+    ]
+  },
+  "change.link": {
+    "access": "owner",
+    "mutates": true,
+    "cas": "task",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "change_pk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "relation": {
+          "enum": [
+            "required",
+            "reference",
+            "remove"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "change_pk",
+        "task_id",
+        "relation",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "links",
+      "blockers"
+    ]
+  },
+  "diff.get": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "change_pk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "ps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "base_ps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "change_pk",
+        "ps",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "kind",
+      "lines",
+      "truncated"
+    ]
+  },
+  "sync.request": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "binding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "change_id": {
+          "type": "string",
+          "pattern": "^I[0-9a-fA-F]{40}$"
+        },
+        "since": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "binding_id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "job_id",
+      "health"
+    ]
+  },
+  "knowledge.get": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "rev": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "item"
+    ]
+  },
+  "knowledge.propose": {
+    "access": "execute",
+    "mutates": true,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "rule",
+            "decision",
+            "interface",
+            "note"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "modules": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "interfaces": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "behaviors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            },
+            "exclusive": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "maxItems": 500,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "files",
+            "modules",
+            "interfaces",
+            "behaviors",
+            "exclusive"
+          ],
+          "additionalProperties": false
+        },
+        "binding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "value": {
+          "type": "object"
+        },
+        "level": {
+          "enum": [
+            "normal",
+            "mandatory"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "title",
+        "body",
+        "source",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "id",
+      "state"
+    ]
+  },
+  "knowledge.decide": {
+    "access": "configure",
+    "mutates": true,
+    "cas": "knowledge",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "operation": {
+          "enum": [
+            "publish",
+            "retire"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "id",
+        "operation",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "state",
+      "rule_version"
+    ]
+  },
+  "accept.get": {
+    "access": "read",
+    "mutates": false,
+    "cas": null,
+    "payload": {
+      "type": "object",
+      "properties": {
+        "req_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "req_id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "snapshot",
+      "items",
+      "blockers"
+    ]
+  },
+  "accept.vote": {
+    "access": "owner",
+    "mutates": true,
+    "cas": "snapshot",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "item_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "item_key",
+        "outcome",
+        "notes",
+        "evidence_ids",
+        "task_ids"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "outcome",
+      "rework_ids"
+    ]
+  },
+  "accept.close": {
+    "access": "owner",
+    "mutates": true,
+    "cas": "req",
+    "payload": {
+      "type": "object",
+      "properties": {
+        "req_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "req_id",
+        "snapshot_id"
+      ],
+      "additionalProperties": false
+    },
+    "returns": [
+      "status",
+      "closed_at"
+    ]
+  }
+}

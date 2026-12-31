@@ -1,0 +1,865 @@
+{
+  "project.get": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+  },
+  "project.configure": {
+    "type": "object",
+    "properties": {
+      "bindings": {
+        "type": "object"
+      },
+      "rules": {
+        "type": "object"
+      },
+      "enabled": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "bindings",
+      "enabled"
+    ],
+    "additionalProperties": false
+  },
+  "member.set": {
+    "type": "object",
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "grants": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "user_id",
+      "grants"
+    ],
+    "additionalProperties": false
+  },
+  "device.issue": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "expires_at": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "actions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "label",
+      "expires_at",
+      "actions"
+    ],
+    "additionalProperties": false
+  },
+  "device.revoke": {
+    "type": "object",
+    "properties": {
+      "device_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "device_id"
+    ],
+    "additionalProperties": false
+  },
+  "run.start": {
+    "type": "object",
+    "properties": {
+      "binding_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "session": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "intent_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "intent": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "mode": {
+        "enum": [
+          "read",
+          "work"
+        ]
+      },
+      "client": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "task_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "resume_from": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "base_sha": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40,64}$"
+      }
+    },
+    "required": [
+      "binding_id",
+      "session",
+      "intent_key",
+      "intent",
+      "mode",
+      "client"
+    ],
+    "additionalProperties": false
+  },
+  "run.get": {
+    "type": "object",
+    "properties": {
+      "run_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "run_id"
+    ],
+    "additionalProperties": false
+  },
+  "run.heartbeat": {
+    "type": "object",
+    "properties": {
+      "run_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "generation": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "run_id",
+      "generation"
+    ],
+    "additionalProperties": false
+  },
+  "run.end": {
+    "type": "object",
+    "properties": {
+      "run_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "outcome": {
+        "enum": [
+          "submitted",
+          "handoff",
+          "research",
+          "canceled",
+          "failed"
+        ]
+      },
+      "done": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "remaining": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "risks": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "next": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "commits": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "run_id",
+      "outcome",
+      "done",
+      "remaining",
+      "risks",
+      "next",
+      "commits"
+    ],
+    "additionalProperties": false
+  },
+  "progress.report": {
+    "type": "object",
+    "properties": {
+      "run_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "generation": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "seq": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "added": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "removed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "path",
+            "added",
+            "removed"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "done": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "remaining": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "risks": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "run_id",
+      "generation",
+      "seq",
+      "files",
+      "done",
+      "remaining",
+      "risks"
+    ],
+    "additionalProperties": false
+  },
+  "idea.create": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "body": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "idea.decide": {
+    "type": "object",
+    "properties": {
+      "idea_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "operation": {
+        "enum": [
+          "link",
+          "park",
+          "restore",
+          "unlink"
+        ]
+      },
+      "req_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "idea_id",
+      "operation",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "req.draft": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "req_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "draft_version": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "base_rev": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "goal": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "excluded": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "priority": {
+        "enum": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "criteria": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "expected": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "key",
+            "expected",
+            "method"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "additionalProperties": false
+  },
+  "req.publish": {
+    "type": "object",
+    "properties": {
+      "req_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "base_rev": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "spec": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "excluded": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "criteria": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "expected": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                },
+                "method": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "key",
+                "expected",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "title",
+          "goal",
+          "excluded",
+          "priority",
+          "criteria"
+        ],
+        "additionalProperties": false
+      },
+      "task_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "req_id",
+      "base_rev",
+      "spec",
+      "task_ids"
+    ],
+    "additionalProperties": false
+  },
+  "req.transition": {
+    "type": "object",
+    "properties": {
+      "req_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "operation": {
+        "enum": [
+          "pause",
+          "resume",
+          "cancel",
+          "reopen"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "task_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "req_id",
+      "operation",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "task.propose": {
+    "type": "object",
+    "properties": {
+      "req_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "binding_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "kind": {
+        "enum": [
+          "code",
+          "research"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "deliverable": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "required": {
+        "type": "boolean"
+      },
+      "item_keys": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "req_id",
+      "binding_id",
+      "kind",
+      "title",
+      "deliverable",
+      "required",
+      "item_keys",
+      "dependencies"
+    ],
+    "additionalProperties": false
+  },
+  "task.claim": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "task.transfer": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "user_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "task_id",
+      "user_id",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "task.rework": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "task_id",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "task.confirm": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "tested_sha": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40,64}$"
+      }
+    },
+    "required": [
+      "task_id",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "run.bind": {
+    "type": "object",
+    "properties": {
+      "run_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "task_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "run_id",
+      "task_id"
+    ],
+    "additionalProperties": false
+  },
+  "accept.get": {
+    "type": "object",
+    "properties": {
+      "req_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "req_id"
+    ],
+    "additionalProperties": false
+  },
+  "accept.vote": {
+    "type": "object",
+    "properties": {
+      "snapshot_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "item_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "outcome": {
+        "enum": [
+          "pass",
+          "fail"
+        ]
+      },
+      "notes": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "evidence_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "task_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "maxItems": 500,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "snapshot_id",
+      "item_key",
+      "outcome",
+      "notes",
+      "evidence_ids",
+      "task_ids"
+    ],
+    "additionalProperties": false
+  },
+  "accept.close": {
+    "type": "object",
+    "properties": {
+      "req_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "snapshot_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      }
+    },
+    "required": [
+      "req_id",
+      "snapshot_id"
+    ],
+    "additionalProperties": false
+  },
+  "task.review": {
+    "type": "object",
+    "required": [
+      "task_id",
+      "number"
+    ],
+    "properties": {
+      "task_id": {
+        "type": "string"
+      },
+      "number": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]{0,11}$"
+      }
+    },
+    "additionalProperties": false
+  },
+  "work.list": {
+    "type": "object",
+    "additionalProperties": false
+  }
+}

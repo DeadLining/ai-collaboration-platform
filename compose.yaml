@@ -1,0 +1,16 @@
+name: ai-collaboration-platform
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: collab
+      POSTGRES_DB: collab
+      POSTGRES_PASSWORD: ${COLLAB_PASSWORD:?generate .env first}
+    ports: ["127.0.0.1:${COLLAB_DB_PORT:-55483}:5432"]
+    volumes: ["pg16:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U collab"]
+      interval: 2s
+      retries: 30
+volumes:
+  pg16:

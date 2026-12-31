@@ -1,0 +1,379 @@
+[
+  {
+    "request": {
+      "action": "run.start",
+      "payload": {
+        "binding_id": "B",
+        "session": "s1",
+        "intent_key": "i1",
+        "intent": "支持导出进度",
+        "mode": "work",
+        "client": "cli"
+      }
+    },
+    "expect": "run_id=R"
+  },
+  {
+    "request": {
+      "action": "context.get",
+      "payload": {
+        "run_id": "R",
+        "scope": {
+          "files": [
+            "web/export.ts"
+          ],
+          "modules": [
+            "export"
+          ],
+          "interfaces": [
+            "reports/export"
+          ],
+          "behaviors": [
+            "export-retry"
+          ],
+          "exclusive": []
+        }
+      }
+    },
+    "expect": "展示相关工作"
+  },
+  {
+    "request": {
+      "action": "req.draft",
+      "payload": {
+        "title": "导出进度",
+        "goal": "显示进度且可重试",
+        "excluded": "不改服务端",
+        "priority": "P2",
+        "criteria": [
+          {
+            "key": "C1",
+            "expected": "重试不重复创建任务",
+            "method": "断网后重试"
+          }
+        ]
+      }
+    },
+    "expect": "req_id=Q"
+  },
+  {
+    "request": {
+      "action": "task.propose",
+      "payload": {
+        "req_id": "Q",
+        "binding_id": "B",
+        "kind": "code",
+        "title": "前端重试",
+        "deliverable": "重试按钮",
+        "required": true,
+        "item_keys": [
+          "C1"
+        ],
+        "dependencies": []
+      }
+    },
+    "expect": "task_id=T"
+  },
+  {
+    "request": {
+      "action": "req.publish",
+      "payload": {
+        "req_id": "Q",
+        "base_rev": 0,
+        "spec": {
+          "title": "导出进度",
+          "goal": "显示进度且可重试",
+          "excluded": "不改服务端",
+          "priority": "P2",
+          "criteria": [
+            {
+              "key": "C1",
+              "expected": "重试不重复创建任务",
+              "method": "断网后重试"
+            }
+          ]
+        },
+        "task_ids": [
+          "T"
+        ]
+      },
+      "expected_version": 1
+    },
+    "expect": "网页确认 rev=1"
+  },
+  {
+    "request": {
+      "action": "task.claim",
+      "payload": {
+        "task_id": "T"
+      },
+      "expected_version": 1
+    },
+    "expect": "领取成功"
+  },
+  {
+    "request": {
+      "action": "run.bind",
+      "payload": {
+        "run_id": "R",
+        "task_id": "T"
+      },
+      "expected_version": 1
+    },
+    "expect": "绑定成功"
+  },
+  {
+    "request": {
+      "action": "context.get",
+      "payload": {
+        "run_id": "R",
+        "scope": {
+          "files": [
+            "web/export.ts"
+          ],
+          "modules": [
+            "export"
+          ],
+          "interfaces": [
+            "reports/export"
+          ],
+          "behaviors": [
+            "export-retry"
+          ],
+          "exclusive": []
+        }
+      }
+    },
+    "expect": "snapshot_id=S"
+  },
+  {
+    "request": {
+      "action": "scope.check",
+      "payload": {
+        "run_id": "R",
+        "snapshot_id": "S",
+        "scope": {
+          "files": [
+            "web/export.ts"
+          ],
+          "modules": [
+            "export"
+          ],
+          "interfaces": [
+            "reports/export"
+          ],
+          "behaviors": [
+            "export-retry"
+          ],
+          "exclusive": []
+        },
+        "base_sha": "0000000000000000000000000000000000000000",
+        "head_sha": "0000000000000000000000000000000000000000",
+        "dirty": []
+      }
+    },
+    "expect": "ALLOW generation=1"
+  },
+  {
+    "request": {
+      "action": "scope.get",
+      "payload": {
+        "run_id": "R",
+        "generation": 1,
+        "path": "web/export.ts"
+      }
+    },
+    "expect": "valid=true"
+  },
+  {
+    "request": {
+      "action": "progress.report",
+      "payload": {
+        "run_id": "R",
+        "generation": 1,
+        "seq": 1,
+        "files": [
+          {
+            "path": "web/export.ts",
+            "added": 8,
+            "removed": 1
+          }
+        ],
+        "done": "实现",
+        "remaining": "送审",
+        "risks": "无"
+      }
+    },
+    "expect": "outside_scope=[]"
+  },
+  {
+    "request": {
+      "action": "context.get",
+      "payload": {
+        "run_id": "R",
+        "scope": {
+          "files": [
+            "web/export.ts"
+          ],
+          "modules": [
+            "export"
+          ],
+          "interfaces": [
+            "reports/export"
+          ],
+          "behaviors": [
+            "export-retry"
+          ],
+          "exclusive": []
+        }
+      }
+    },
+    "expect": "snapshot_id=S2"
+  },
+  {
+    "request": {
+      "action": "scope.check",
+      "payload": {
+        "run_id": "R",
+        "snapshot_id": "S2",
+        "scope": {
+          "files": [
+            "web/export.ts"
+          ],
+          "modules": [
+            "export"
+          ],
+          "interfaces": [
+            "reports/export"
+          ],
+          "behaviors": [
+            "export-retry"
+          ],
+          "exclusive": []
+        },
+        "base_sha": "0000000000000000000000000000000000000000",
+        "head_sha": "0000000000000000000000000000000000000000",
+        "dirty": [],
+        "generation": 1
+      }
+    },
+    "expect": "ALLOW generation=2"
+  },
+  {
+    "request": {
+      "action": "commit.record",
+      "payload": {
+        "run_id": "R",
+        "generation": 2,
+        "sha": "1111111111111111111111111111111111111111",
+        "change_id": "Iaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "files": [
+          "web/export.ts"
+        ]
+      }
+    },
+    "expect": "commit_id=K"
+  },
+  {
+    "request": {
+      "action": "evidence.add",
+      "payload": {
+        "run_id": "R",
+        "task_id": "T",
+        "check_id": "retry",
+        "sha": "1111111111111111111111111111111111111111",
+        "clean": true,
+        "result": "pass",
+        "method": "test_retry",
+        "summary": "通过"
+      }
+    },
+    "expect": "evidence_id=E"
+  },
+  {
+    "request": {
+      "action": "sync.request",
+      "payload": {
+        "binding_id": "B",
+        "change_id": "Iaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "expect": "模拟 Gerrit NEW，用户已授权送审"
+  },
+  {
+    "request": {
+      "action": "run.end",
+      "payload": {
+        "run_id": "R",
+        "outcome": "submitted",
+        "done": "送审",
+        "remaining": "等待评审",
+        "risks": "无",
+        "next": "验收",
+        "commits": [
+          "K"
+        ]
+      },
+      "expected_version": 2
+    },
+    "expect": "释放租约，保持 REVIEW"
+  },
+  {
+    "request": {
+      "action": "accept.get",
+      "payload": {
+        "req_id": "Q"
+      }
+    },
+    "expect": "批准未合入时有 blockers"
+  },
+  {
+    "request": {
+      "action": "sync.request",
+      "payload": {
+        "binding_id": "B",
+        "change_id": "Iaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "expect": "模拟 Gerrit MERGED，等待同步完成"
+  },
+  {
+    "request": {
+      "action": "accept.get",
+      "payload": {
+        "req_id": "Q"
+      }
+    },
+    "expect": "snapshot_id=V"
+  },
+  {
+    "request": {
+      "action": "accept.vote",
+      "payload": {
+        "snapshot_id": "V",
+        "item_key": "C1",
+        "outcome": "pass",
+        "notes": "断网重试验证通过",
+        "evidence_ids": [
+          "E"
+        ],
+        "task_ids": [
+          "T"
+        ]
+      },
+      "expected_version": 1
+    },
+    "expect": "网页确认 C1"
+  },
+  {
+    "request": {
+      "action": "accept.close",
+      "payload": {
+        "req_id": "Q",
+        "snapshot_id": "V"
+      },
+      "expected_version": 5
+    },
+    "expect": "DONE"
+  }
+]
